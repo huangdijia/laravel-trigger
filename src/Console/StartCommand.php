@@ -62,7 +62,7 @@ class StartCommand extends Command
                             if (! $showSecrets
                                 && is_string($key)
                                 && preg_match('/pass|secret|token/i', $key)
-                                && filled($item)
+                                && ! in_array($item, [null, '', []], true)
                             ) {
                                 $item = '******';
                             }
